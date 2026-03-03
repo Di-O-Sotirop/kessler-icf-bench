@@ -1,0 +1,5 @@
+{
+  "name": "chain_k16",
+  "kernels": 16,
+  "pattern": "chain"
+}

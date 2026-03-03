@@ -1,0 +1,21 @@
+name: icf
+llvm:
+  root: /home/dsotiropoulos/workspace_compiler/llvm-project-icf-2/install
+  clang: /home/dsotiropoulos/workspace_compiler/llvm-project-icf-2/install/bin/clang
+  clangxx: /home/dsotiropoulos/workspace_compiler/llvm-project-icf-2/install/bin/clang++
+  host_lib_dir: /home/dsotiropoulos/workspace_compiler/llvm-project-icf-2/install/lib/x86_64-unknown-linux-gnu
+
+cuda:
+  root: /usr/local/cuda-12
+  arch: sm_61
+
+openmp:
+  target_triple: nvptx64-nvidia-cuda
+  omp_target_offload: MANDATORY
+  libomptarget:
+    # If this differs, we will detect/fix in Gate 1.
+    so_path: /home/dsotiropoulos/workspace_compiler/llvm-project-icf-2/install/lib/x86_64-unknown-linux-gnu/libomptarget.so
+
+env:
+  # Put ICF-specific knobs here later (e.g., ICF_ENABLE=1, chunk size, etc.)
+  extra: {}

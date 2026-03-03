@@ -1,0 +1,20 @@
+name: baseline
+llvm:
+  root: /home/dsotiropoulos/workspace_compiler/llvm-project/install
+  clang: /home/dsotiropoulos/workspace_compiler/llvm-project/install/bin/clang
+  clangxx: /home/dsotiropoulos/workspace_compiler/llvm-project/install/bin/clang++
+  host_lib_dir: /home/dsotiropoulos/workspace_compiler/llvm-project/install/lib/x86_64-unknown-linux-gnu
+
+cuda:
+  root: /usr/local/cuda-12
+  arch: sm_61
+
+openmp:
+  target_triple: nvptx64-nvidia-cuda
+  omp_target_offload: MANDATORY
+  libomptarget:
+    so_path: /home/dsotiropoulos/workspace_compiler/llvm-project/install/lib/x86_64-unknown-linux-gnu/libomptarget.so
+
+env:
+  # Optional additions if needed later
+  extra: {}

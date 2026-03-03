@@ -1,0 +1,23 @@
+defaults:
+  warmup_in_source: true
+  timeout_s: 30
+  reducer: median         # median | mean
+  max_kernels: 5
+  kernel_mode: total_only   # options: total_only | first_n
+
+  # This is the suite-level default. Per-benchmark can override.
+  include_std: false
+
+  # Used only if a benchmark does not override runs.
+  runs: 5
+
+csv:
+  # Always present columns (in order)
+  base_cols: [benchmark, variant, toolchain, runs, reducer]
+
+  # Add parameter columns automatically (sorted by name)
+  include_params: true
+
+time_format:
+  # Strict parser expects: TIME <key>=<float>
+  prefix: "TIME"

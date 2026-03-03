@@ -1,0 +1,65 @@
+# python3 -m scripts.run.run_suite   --defaults configs/defaults.yaml   --suite configs/suite.yaml   --out results/csv/suite.csv
+
+toolchains:
+  - baseline
+  - icf
+
+variants:
+  # What you described
+  - baseline
+  - kessler_tf
+  
+
+benchmarks:
+  # Example: target_data with 2 targets inside
+  example_td2:
+    path: benchmarks/synthetic/example_td2
+    run_script: run.sh
+    # build_script: build.sh    # optional; may omit
+    runs: 11                  # per-benchmark
+    include_std: true         # per-benchmark override (optional)
+    metrics: ["enter", "k0", "k1", "exit", "td"]
+    params:
+      bytes: [1024, 4096]
+      num_buf: [64]
+
+  # graphgen_k2:
+  #   path: benchmarks/synthetic/graphgen
+  #   build_script: build.sh
+  #   run_script: run.sh
+  #   runs: 11
+  #   metrics: ["enter","k0","k1","exit","td"]
+  #   params:
+  #     graph: ["graphs/g1_chain.json"]
+  #     bytes: [1024]
+  #     num_buf: [64]
+
+  # graphgen_k5:
+  #   path: benchmarks/synthetic/graphgen
+  #   build_script: build.sh
+  #   run_script: run.sh
+  #   runs: 11
+  #   metrics: ["enter","k0","k1","k2","k3","k4","exit","td"]
+  #   params:
+  #     graph: ["graphs/g2_chain.json"]
+  #     bytes: [1024]
+  #     num_buf: [64]
+
+  graphgen:
+    path: benchmarks/synthetic/graphgen
+    build_script: build.sh
+    run_script: run.sh
+    runs: 11
+    metrics: ["auto"]
+    params:
+      graph: [
+        "graphs/chain_k2.json",
+        "graphs/chain_k5.json",
+        "graphs/chain_k8.json",
+        "graphs/chain_k16.json",
+        "graphs/chain_k32.json",
+        "graphs/chain_k64.json",
+        "graphs/chain_k128.json"
+      ]
+      bytes: [1024]
+      num_buf: [16, 64, 256]
